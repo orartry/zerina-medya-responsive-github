@@ -200,3 +200,83 @@ h2 { font:800 clamp(32px,4vw,49px)/1.18 Manrope,sans-serif; letter-spacing:-2px;
   html { scroll-behavior:auto; }
   *,*::before,*::after { transition-duration:.01ms !important; animation-duration:.01ms !important; }
 }
+
+
+/* ===== Full-viewport width correction =====
+   Ensures every major page region uses the actual device viewport,
+   while inner content remains centered and constrained. */
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  overflow-x: hidden !important;
+}
+body {
+  position: relative;
+}
+.site-header, main, .footer,
+.hero, .intro, .features, .statement, .steps {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+.site-header {
+  left: 0;
+  right: 0;
+}
+.container {
+  width: calc(100% - 48px) !important;
+  max-width: var(--max) !important;
+  min-width: 0 !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+.hero-grid, .intro-grid, .feature-grid, .steps-grid,
+.section-heading, .footer-main, .footer-bottom,
+.nav-wrap, .hero-copy, .hero-art {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+.hero-grid > *, .intro-grid > *, .feature-grid > *,
+.steps-grid > *, .section-heading > *, .footer-main > * {
+  min-width: 0 !important;
+}
+.hero-art {
+  overflow: visible;
+}
+@media (max-width: 760px) {
+  .container {
+    width: calc(100% - 36px) !important;
+  }
+  .hero-grid, .intro-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .feature-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .steps-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .site-header {
+    width: 100vw !important;
+  }
+}
+@media (max-width: 480px) {
+  .container {
+    width: calc(100% - 32px) !important;
+  }
+  .hero-art {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  .hero-logo-card {
+    max-width: 66%;
+  }
+  .float-card {
+    max-width: 42%;
+  }
+}
