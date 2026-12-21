@@ -1,1 +1,0 @@
-# zerina-medya-responsive-github
